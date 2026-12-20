@@ -1,0 +1,1769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=yes">
+<title>Chud Thai · Cultural Showcase — Team SU02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf3e2;
+  --paper-soft:#fffaf0;
+  --paper-deep:#efe0c1;
+  --green:#1f4b3f;
+  --green-dark:#14332a;
+  --terracotta:#974425;
+  --gold:#c69546;
+  --gold-bright:#e5bd6f;
+  --crimson:#8c2d23;
+  --indigo:#1e3f5a;
+  --ochre:#a87620;
+  --ink:#1f3d34;
+  --muted:#675842;
+  --font-display:'Playfair Display','Noto Serif Thai',Georgia,serif;
+  --font-body:'Plus Jakarta Sans','Prompt','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:100%;height:100%;
+  background:#161e1d;
+  color:var(--ink);
+  font-family:var(--font-body);
+  overflow:hidden;
+  user-select:none;
+}
+body{
+  display:grid;
+  place-items:center;
+}
+#stage{
+  width:min(100vw,177.7778dvh);
+  height:min(56.25vw,100dvh);
+  aspect-ratio:16/9;
+  position:relative;
+  overflow:hidden;
+  container-type:inline-size;
+  background:radial-gradient(circle at 50% 38%,#fffdf5 0%,#f8ebd2 60%,#ecd6b2 100%);
+  box-shadow:0 1.4rem 4.5rem rgba(0,0,0,.62);
+}
+/* Paper grain & hairline frame */
+.paper-grain{
+  position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.08;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.gold-frame{
+  position:absolute;inset:2.2% 1.8%;
+  border:.09cqw solid rgba(198,149,70,.42);
+  pointer-events:none;z-index:3;
+}
+.gold-frame::before,.gold-frame::after{
+  content:'';position:absolute;width:.65cqw;height:.65cqw;
+  border:.09cqw solid var(--gold);background:var(--paper-soft);transform:rotate(45deg);
+}
+.gold-frame::before{top:-.36cqw;left:-.36cqw}
+.gold-frame::after{bottom:-.36cqw;right:-.36cqw}
+
+/* Slides — low motion crossfade only */
+.slide{
+  position:absolute;inset:0;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .32s ease,visibility .32s ease;
+  padding:3.4% 4.2% 3.2%;
+  display:flex;flex-direction:column;
+  z-index:1;
+}
+.slide.active{
+  opacity:1;visibility:visible;pointer-events:auto;z-index:4;
+}
+.slide.cover-slide,.slide.closing-slide{padding:0}
+
+/* Common header */
+.s-head{
+  text-align:center;
+  margin-bottom:1.15cqw;
+  flex-shrink:0;
+}
+.eyebrow{
+  font:700 .88cqw/1 var(--font-body);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--terracotta);
+  margin-bottom:.45cqw;
+  display:inline-flex;align-items:center;gap:.6cqw;
+}
+.eyebrow::before,.eyebrow::after{
+  content:'';width:1.4cqw;height:.08cqw;background:var(--gold);display:inline-block;
+}
+.s-title{
+  font:700 2.75cqw/1.08 var(--font-display);
+  color:var(--green);
+  letter-spacing:-.02cqw;
+}
+.s-sub{
+  font:500 1.05cqw/1.3 var(--font-body);
+  color:var(--muted);
+  margin-top:.3cqw;
+}
+
+/* Main content area */
+.s-body{
+  flex:1;min-height:0;
+  display:flex;align-items:center;justify-content:center;
+  gap:1.4cqw;
+  position:relative;
+}
+
+/* Bottom bullet bar */
+.bullet-bar{
+  flex-shrink:0;
+  margin-top:1.05cqw;
+  background:var(--green);
+  color:#fff8e8;
+  border-radius:999px;
+  padding:.62cqw 1.8cqw;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:.5cqw 1.6cqw;
+  font:500 .98cqw/1.25 var(--font-body);
+  box-shadow:0 .3cqw .9cqw rgba(22,48,40,.2);
+  border:.08cqw solid rgba(229,189,111,.45);
+  align-self:center;
+  max-width:96%;
+}
+.bullet-bar.light{
+  background:var(--paper-soft);
+  color:var(--green);
+  border:.12cqw solid var(--gold);
+}
+.bullet-bar span.sep{color:var(--gold-bright);font-weight:700}
+.bullet-bar b{color:var(--gold-bright);font-weight:700}
+.bullet-bar.light b{color:var(--terracotta)}
+
+/* Paper-framed card helper */
+.pframe{
+  background:var(--paper-soft);
+  border:.36cqw solid #fffaf0;
+  box-shadow:0 .48cqw 1.35cqw rgba(60,38,14,.17),0 0 0 .08cqw rgba(198,149,70,.35);
+  overflow:hidden;
+  position:relative;
+  border-radius:.35cqw;
+}
+
+/* SLIDE 1: COVER */
+.cover-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+}
+.cover-center{
+  position:relative;z-index:2;margin:auto;
+  text-align:center;
+  width:46%;
+  padding:2.8cqw 3cqw;
+  background:rgba(255,250,240,.84);
+  backdrop-filter:blur(4px);
+  border:.14cqw solid rgba(198,149,70,.72);
+  box-shadow:0 .8cqw 2.6cqw rgba(58,36,12,.16);
+  border-radius:.55cqw;
+}
+.cover-center::before{
+  content:'';position:absolute;inset:.45cqw;
+  border:.07cqw solid rgba(198,149,70,.42);pointer-events:none;border-radius:.3cqw;
+}
+.cover-title{
+  font:700 5.3cqw/1 var(--font-display);
+  color:var(--green);
+  letter-spacing:-.05cqw;
+  margin:.7cqw 0 .35cqw;
+}
+.cover-pos{
+  font:italic 600 1.45cqw/1 var(--font-display);
+  color:var(--terracotta);
+  margin-bottom:1.15cqw;
+  display:block;
+}
+.cover-rule{
+  width:5.5cqw;height:.14cqw;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 1.15cqw;
+}
+.cover-def{
+  font:500 1.38cqw/1.48 var(--font-body);
+  color:#2b4a40;
+  max-width:92%;
+  margin:0 auto;
+}
+.cover-meta{
+  margin-top:1.5cqw;
+  font:700 .86cqw/1 var(--font-body);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* SLIDE 2: EVERYDAY DUO */
+.duo-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2.8cqw;
+  height:100%;width:82%;align-items:stretch;
+}
+.duo-card{
+  display:flex;flex-direction:column;height:100%;min-height:0;
+}
+.duo-card .img-box{
+  flex:1;min-height:0;overflow:hidden;border-radius:.25cqw;position:relative;background:#efe2ca;
+}
+.duo-card .img-box img{
+  width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block;
+}
+.duo-cap{
+  padding:.65cqw .9cqw .45cqw;text-align:center;flex-shrink:0;
+}
+.duo-cap h3{
+  font:700 1.38cqw/1.15 var(--font-display);color:var(--green);
+}
+.duo-cap p{
+  font:600 .9cqw/1.25 var(--font-body);color:var(--terracotta);margin-top:.18cqw;
+}
+
+/* SLIDE 3: 7 DAYS ROYAL COURT */
+.seven-wrap{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.seven-board{
+  height:100%;max-width:100%;aspect-ratio:16/9.7;
+  background:#faf7ef;
+  border:.34cqw solid #fffaf0;
+  box-shadow:0 .48cqw 1.35cqw rgba(60,38,14,.14),0 0 0 .08cqw rgba(198,149,70,.4);
+  border-radius:.4cqw;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.seven-img-box{
+  flex:1;min-height:0;width:100%;overflow:hidden;background:#faf7ef;
+}
+.seven-img{
+  width:100%;height:100%;object-fit:cover;object-position:center 44%;display:block;
+}
+.seven-labels{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:.38cqw;padding:.45cqw 3.1% .65cqw;flex-shrink:0;background:#fffaf0;
+  border-top:.08cqw solid rgba(198,149,70,.28);
+}
+.day-pill{
+  text-align:center;
+  padding:.42cqw .25cqw;
+  border-radius:.35cqw;
+  background:#f8eed8;
+  border:.08cqw solid rgba(198,149,70,.35);
+}
+.day-pill.hi{
+  background:#fff2ce;
+  border:.13cqw solid var(--gold);
+  box-shadow:0 .18cqw .5cqw rgba(198,149,70,.28);
+}
+.day-name{
+  font:800 .86cqw/1.1 var(--font-body);color:var(--green);letter-spacing:.04em;
+}
+.swatches{
+  display:flex;justify-content:center;align-items:center;gap:.3cqw;margin:.28cqw 0 .2cqw;
+}
+.sw{
+  width:.95cqw;height:.95cqw;border-radius:50%;border:.08cqw solid rgba(0,0,0,.22);display:inline-block;
+}
+.day-desc{
+  font:600 .66cqw/1.2 var(--font-body);color:var(--muted);
+}
+
+/* SLIDE 4: RAMA V */
+.rama-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw;
+  height:100%;width:88%;
+}
+.rama-card{
+  display:flex;flex-direction:column;height:100%;min-height:0;position:relative;
+}
+.rama-card .img-box{
+  flex:1;min-height:0;overflow:hidden;background:#e8dcc4;position:relative;
+}
+.rama-card .img-box img{
+  width:100%;height:100%;object-fit:cover;object-position:center 18%;
+}
+.rama-badge{
+  position:absolute;top:.8cqw;left:.8cqw;
+  background:var(--green);color:#fff8e8;
+  padding:.42cqw .95cqw;border-radius:.3cqw;
+  font:700 1.25cqw/1.1 var(--font-display);
+  border:.1cqw solid var(--gold-bright);
+  box-shadow:0 .3cqw .8cqw rgba(0,0,0,.28);
+}
+.rama-badge.terracotta{background:var(--terracotta)}
+.rama-cap{
+  padding:.58cqw .9cqw;text-align:center;flex-shrink:0;
+}
+.rama-cap b{font:700 1.12cqw/1.2 var(--font-body);color:var(--green);display:block}
+.rama-cap span{font:500 .88cqw/1.25 var(--font-body);color:var(--muted)}
+
+/* SLIDE 5: PRE-RAMA IX TRANSITION */
+.trio-hist{
+  display:grid;grid-template-columns:1.05fr 1.6fr 1.05fr;gap:1.5cqw;
+  height:100%;width:96%;align-items:stretch;
+}
+.hist-card{
+  display:flex;flex-direction:column;height:100%;min-height:0;
+}
+.hist-card .img-box{
+  flex:1;min-height:0;overflow:hidden;background:#eadbc0;
+}
+.hist-card .img-box img{
+  width:100%;height:100%;object-fit:cover;object-position:center 15%;
+}
+.hist-cap{
+  padding:.48cqw .7cqw;text-align:center;flex-shrink:0;
+}
+.hist-cap b{font:700 .98cqw/1.2 var(--font-display);color:var(--green);display:block}
+.hist-cap span{font:500 .78cqw/1.2 var(--font-body);color:var(--muted)}
+
+/* SLIDE 6: 1960 BIRTH */
+.birth-grid{
+  display:grid;grid-template-columns:1.05fr 1fr;gap:2.8cqw;
+  height:100%;width:90%;align-items:center;
+}
+.birth-photo{height:100%;min-height:0;overflow:hidden}
+.birth-photo img{width:100%;height:100%;object-fit:cover;object-position:center 3%}
+.birth-plaque{
+  background:var(--paper-soft);
+  border:.14cqw solid var(--gold);
+  box-shadow:0 .6cqw 1.8cqw rgba(60,38,14,.14);
+  border-radius:.5cqw;
+  padding:2.3cqw 2.5cqw;
+  position:relative;
+}
+.birth-plaque::before{
+  content:'';position:absolute;inset:.45cqw;border:.07cqw solid rgba(198,149,70,.35);border-radius:.3cqw;pointer-events:none;
+}
+.year-hero{
+  font:700 4.5cqw/.95 var(--font-display);color:var(--terracotta);margin-bottom:.7cqw;
+}
+.plaque-h{
+  font:700 1.85cqw/1.2 var(--font-display);color:var(--green);margin-bottom:1.1cqw;
+}
+.stat-list{display:flex;flex-direction:column;gap:.75cqw}
+.stat-item{
+  display:flex;align-items:center;gap:.8cqw;
+  font:600 1.04cqw/1.3 var(--font-body);color:#2a483e;
+}
+.stat-dot{
+  width:.65cqw;height:.65cqw;border-radius:50%;background:var(--gold);flex-shrink:0;
+}
+
+/* SLIDE 7: ALL 8 STYLES */
+.eight-grid{
+  display:grid;grid-template-columns:repeat(8,1fr);gap:.65cqw;
+  width:100%;height:100%;align-items:stretch;
+}
+.st-card{
+  background:#fffaf0;
+  border:.1cqw solid rgba(198,149,70,.42);
+  border-radius:.35cqw;
+  padding:.45cqw .24cqw .55cqw;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  box-shadow:0 .3cqw .85cqw rgba(60,38,14,.12);
+  min-width:0;min-height:0;
+  position:relative;
+}
+.st-card .grp-bar{
+  width:100%;height:.26cqw;border-radius:99px;margin-bottom:.25cqw;flex-shrink:0;
+}
+.grp-1{background:var(--green)}
+.grp-2{background:var(--indigo)}
+.grp-3{background:var(--crimson)}
+.st-card img{
+  width:100%;flex:1;min-height:0;object-fit:contain;object-position:center;
+  background:#fffaf0;
+}
+.st-label{text-align:center;margin-top:.38cqw;flex-shrink:0}
+.st-label b{display:block;font:700 .86cqw/1.15 var(--font-display);color:var(--green)}
+.st-label span{display:block;font:500 .72cqw/1.15 var(--font-body);color:var(--muted)}
+
+/* SLIDE 8: TYPE 1 (4 STYLES) */
+.four-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;
+  width:94%;height:100%;
+}
+.big-costume{
+  background:#fffaf0;
+  border:.12cqw solid rgba(198,149,70,.48);
+  border-radius:.45cqw;
+  padding:.6cqw .55cqw .68cqw;
+  display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 .45cqw 1.2cqw rgba(60,38,14,.14);
+  min-height:0;
+}
+.big-costume img{
+  flex:1;min-height:0;width:100%;object-fit:contain;object-position:center;
+  background:#fffaf0;
+}
+.bc-cap{text-align:center;margin-top:.55cqw;flex-shrink:0}
+.bc-cap b{display:block;font:700 1.22cqw/1.15 var(--font-display);color:var(--green)}
+.bc-cap span{display:block;font:600 .88cqw/1.2 var(--font-body);color:var(--terracotta)}
+
+/* SLIDE 9: TYPE 2 (DUSIT LEFT, 2 STACKED CALLOUTS RIGHT) */
+.dusit-wrap{
+  display:grid;grid-template-columns:.95fr 1.25fr;gap:2.8cqw;
+  width:84%;height:100%;align-items:stretch;
+}
+.dusit-hero{
+  height:100%;min-height:0;
+  background:#fffaf0;
+  border:.14cqw solid var(--gold);
+  border-radius:.55cqw;
+  padding:.65cqw .65cqw .75cqw;
+  display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 .55cqw 1.5cqw rgba(30,63,90,.16);
+}
+.dusit-hero img{
+  flex:1;min-height:0;width:100%;object-fit:contain;object-position:center;
+  background:#fffaf0;
+}
+.dusit-notes{
+  display:flex;flex-direction:column;justify-content:center;gap:1.5cqw;
+}
+.info-callout{
+  background:var(--paper-soft);
+  border-left:.34cqw solid var(--indigo);
+  border-radius:.38cqw;
+  padding:1.65cqw 1.85cqw;
+  box-shadow:0 .38cqw 1.1cqw rgba(55,35,12,.12);
+}
+.info-callout.gold-accent{border-left-color:var(--gold)}
+.info-callout small{
+  font:700 .78cqw/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta);
+}
+.info-callout h3{
+  font:700 1.55cqw/1.2 var(--font-display);color:var(--green);margin:.4cqw 0 .5cqw;
+}
+.info-callout p{
+  font:500 .98cqw/1.4 var(--font-body);color:#354e45;
+}
+
+/* SLIDE 10: TYPE 3 (3 STYLES) */
+.three-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;
+  width:84%;height:100%;
+}
+
+/* SLIDE 11: TOURISM 3 LANDMARKS */
+.tour-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5cqw;
+  width:96%;height:100%;
+}
+.tour-card{
+  display:flex;flex-direction:column;height:100%;min-height:0;
+}
+.tour-card .img-box{flex:1;min-height:0;overflow:hidden;position:relative}
+.tour-card .img-box img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.tour-tag{
+  position:absolute;bottom:.65cqw;left:.65cqw;
+  background:rgba(31,75,63,.92);color:#fff8e8;
+  padding:.35cqw .8cqw;border-radius:.25cqw;
+  font:700 .96cqw/1.1 var(--font-display);
+  border:.08cqw solid var(--gold-bright);
+}
+.drama-pill{
+  position:absolute;top:-.45cqw;right:2%;
+  background:var(--terracotta);color:#fff8e8;
+  padding:.38cqw .95cqw;border-radius:999px;
+  font:700 .82cqw/1.1 var(--font-body);
+  letter-spacing:.04em;
+  box-shadow:0 .25cqw .7cqw rgba(151,68,37,.35);
+  z-index:5;
+}
+
+/* SLIDE 12: UNESCO */
+.unesco-grid{
+  display:grid;grid-template-columns:1.25fr .95fr;gap:2.2cqw;
+  width:95%;height:100%;align-items:center;
+}
+.unesco-photo{height:100%;min-height:0;overflow:hidden}
+.unesco-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.unesco-plaque{
+  background:var(--paper-soft);
+  border:.16cqw solid var(--gold);
+  border-radius:.5cqw;
+  padding:2cqw 2.1cqw;
+  box-shadow:0 .55cqw 1.6cqw rgba(55,35,12,.15);
+  text-align:center;
+  position:relative;
+}
+.unesco-plaque::before{
+  content:'';position:absolute;inset:.4cqw;border:.07cqw solid rgba(198,149,70,.38);border-radius:.32cqw;pointer-events:none;
+}
+.unesco-badge{
+  display:inline-block;background:var(--indigo);color:#fff8e8;
+  font:800 .86cqw/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;
+  padding:.48cqw 1.1cqw;border-radius:999px;margin-bottom:.9cqw;
+}
+.unesco-date{
+  font:700 2.55cqw/1.05 var(--font-display);color:var(--terracotta);margin-bottom:.65cqw;
+}
+.unesco-quote{
+  font:italic 600 1.18cqw/1.44 var(--font-display);color:var(--green);margin-bottom:1cqw;
+  text-wrap:balance;
+}
+.unesco-sub{
+  font:700 .88cqw/1.35 var(--font-body);color:var(--muted);letter-spacing:.03em;
+  border-top:.08cqw solid rgba(198,149,70,.45);padding-top:.8cqw;
+  text-wrap:balance;
+}
+
+/* SLIDE 13: THAI COMPLIMENTS — RICH VISUAL SHOWCASE */
+.comp-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:2cqw;
+  width:95%;height:100%;
+}
+.comp-group{
+  background:var(--paper-soft);
+  border:.13cqw solid rgba(198,149,70,.55);
+  border-radius:.6cqw;
+  padding:1.15cqw 1.35cqw 1.2cqw;
+  display:flex;flex-direction:column;gap:.85cqw;
+  box-shadow:0 .48cqw 1.3cqw rgba(55,35,12,.14);
+  position:relative;overflow:hidden;
+}
+.comp-banner{
+  display:flex;align-items:center;gap:1.1cqw;
+  background:linear-gradient(135deg,#f3e5c7 0%,#faf2df 100%);
+  border:.1cqw solid rgba(198,149,70,.45);
+  border-radius:.48cqw;
+  padding:.65cqw .95cqw;
+  flex-shrink:0;
+}
+.comp-avatar{
+  width:5.4cqw;height:5.4cqw;border-radius:50%;object-fit:cover;object-position:center 15%;
+  border:.22cqw solid #fffaf0;
+  box-shadow:0 .22cqw .65cqw rgba(31,75,63,.24),0 0 0 .09cqw var(--gold);
+  flex-shrink:0;
+}
+.comp-btext{display:flex;flex-direction:column;gap:.26cqw;align-items:flex-start}
+.comp-gh{
+  font:800 .84cqw/1 var(--font-body);letter-spacing:.15em;text-transform:uppercase;
+  color:#fff8e8;background:var(--indigo);
+  padding:.38cqw .85cqw;border-radius:999px;
+}
+.comp-gh.women{background:var(--crimson)}
+.comp-bsub{font:600 .86cqw/1.25 var(--font-body);color:var(--muted)}
+.comp-card{
+  flex:1;min-height:0;
+  background:#fffdf8;
+  border:.1cqw solid rgba(198,149,70,.44);
+  border-left:.4cqw solid var(--indigo);
+  border-radius:.45cqw;
+  padding:.85cqw 1.25cqw;
+  display:flex;align-items:center;gap:.9cqw;
+  box-shadow:0 .2cqw .6cqw rgba(60,40,14,.07);
+}
+.comp-group.women .comp-card{border-left-color:var(--crimson)}
+.comp-left{display:flex;flex-direction:column;gap:.3cqw;flex-shrink:0}
+.comp-thai{
+  font:700 2.6cqw/1.1 'Noto Serif Thai',serif;color:var(--green);
+}
+.comp-break{
+  display:inline-flex;align-items:center;gap:.3cqw;
+  font:600 .74cqw/1 var(--font-body);color:#6a5a44;
+  background:#f7ebd0;border:.07cqw solid rgba(198,149,70,.45);
+  padding:.26cqw .55cqw;border-radius:.25cqw;
+}
+.comp-break b{color:var(--terracotta)}
+.comp-dots{
+  flex:1;height:.12cqw;
+  background-image:linear-gradient(to right,var(--gold) 45%,transparent 0%);
+  background-position:bottom;background-size:.6cqw .12cqw;background-repeat:repeat-x;
+  opacity:.7;min-width:1.2cqw;
+}
+.comp-rom{
+  text-align:right;flex-shrink:0;
+}
+.comp-rom b{display:block;font:700 1.55cqw/1.12 var(--font-display);color:var(--terracotta)}
+.comp-rom i{display:block;font:600 .86cqw/1.2 var(--font-body);color:var(--muted);font-style:normal;margin-top:.1cqw}
+.comp-rom em{
+  display:inline-block;margin-top:.32cqw;
+  background:var(--green);color:#fff8e8;
+  font:700 .86cqw/1 var(--font-body);font-style:normal;
+  padding:.34cqw .8cqw;border-radius:999px;
+}
+
+/* SLIDE 14: QUIZ OPENER */
+.quiz-hero-board{
+  background:var(--paper-soft);
+  border:.18cqw solid var(--gold);
+  border-radius:.7cqw;
+  padding:3.4cqw 5cqw;
+  text-align:center;
+  box-shadow:0 .8cqw 2.4cqw rgba(40,26,8,.16);
+  position:relative;
+  max-width:74%;
+}
+.quiz-hero-board::before{
+  content:'';position:absolute;inset:.55cqw;border:.09cqw solid rgba(198,149,70,.45);border-radius:.45cqw;pointer-events:none;
+}
+.quiz-big{
+  font:700 5.1cqw/1.02 var(--font-display);
+  color:var(--green);
+  margin:.55cqw 0 .85cqw;
+}
+.quiz-tag-shapes{
+  display:flex;justify-content:center;gap:1cqw;margin-top:1.5cqw;
+}
+.q-chip{
+  width:2.7cqw;height:2.7cqw;border-radius:.4cqw;color:#fff;
+  display:grid;place-items:center;font:800 1.15cqw/1 var(--font-body);
+  box-shadow:0 .25cqw .6cqw rgba(0,0,0,.22);
+}
+
+/* SLIDE 15: HOW TO PLAY */
+.rules-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;
+  width:90%;height:78%;
+}
+.rule-card{
+  background:var(--paper-soft);
+  border:.14cqw solid rgba(198,149,70,.55);
+  border-radius:.55cqw;
+  padding:2.2cqw 1.6cqw;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  box-shadow:0 .48cqw 1.3cqw rgba(55,35,12,.14);
+}
+.rule-num{
+  width:4.4cqw;height:4.4cqw;border-radius:50%;
+  background:var(--green);color:var(--gold-bright);
+  display:grid;place-items:center;
+  font:700 2cqw/1 var(--font-display);
+  border:.16cqw solid var(--gold);
+  margin-bottom:1.1cqw;
+}
+.rule-card:nth-child(2) .rule-num{background:var(--crimson)}
+.rule-card:nth-child(3) .rule-num{background:var(--indigo)}
+.rule-card h3{font:700 1.65cqw/1.2 var(--font-display);color:var(--green);margin-bottom:.55cqw}
+.rule-card p{font:500 1.08cqw/1.4 var(--font-body);color:var(--muted)}
+
+/* SLIDES 16-20: KAHOOT QUIZ (THAI HERITAGE PALETTE) */
+.quiz-slide{padding:2.6% 3.6% 2.6%}
+.q-topbar{
+  display:flex;align-items:center;justify-content:center;gap:1cqw;
+  background:var(--paper-soft);
+  border:.14cqw solid var(--gold);
+  border-radius:.5cqw;
+  padding:.75cqw 1.6cqw;
+  box-shadow:0 .35cqw 1cqw rgba(55,35,12,.12);
+  margin-bottom:.95cqw;
+  flex-shrink:0;
+}
+.q-pill{
+  background:var(--green);color:var(--gold-bright);
+  font:800 .9cqw/1 var(--font-body);letter-spacing:.08em;
+  padding:.42cqw .85cqw;border-radius:999px;flex-shrink:0;
+}
+.q-text{
+  font:700 1.62cqw/1.22 var(--font-display);color:var(--green);text-align:center;
+}
+.q-middle{
+  flex:1;min-height:0;
+  display:grid;grid-template-columns:13cqw 1fr 14cqw;
+  align-items:center;gap:1.2cqw;
+  margin-bottom:.9cqw;
+}
+.q-timer-wrap{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.timer-ring{width:8.6cqw;height:8.6cqw;position:relative;display:grid;place-items:center}
+.timer-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.timer-ring circle.bg{fill:var(--paper-soft);stroke:#e2d2b4;stroke-width:7}
+.timer-ring circle.fg{fill:none;stroke:var(--crimson);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.timer-val{font:800 2.6cqw/1 var(--font-display);color:var(--green);position:relative}
+.q-timer-lbl{font:700 .78cqw/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.4cqw}
+
+.q-media{
+  height:100%;min-height:0;display:flex;align-items:center;justify-content:center;gap:.8cqw;
+}
+.q-media .q-single{
+  height:100%;max-width:100%;object-fit:contain;
+  border:.32cqw solid #fffaf0;border-radius:.38cqw;
+  box-shadow:0 .45cqw 1.2cqw rgba(55,35,12,.18);
+  background:#fffaf0;
+}
+.q-quad{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.85cqw;
+  width:100%;height:100%;
+}
+.q-quad-item{
+  position:relative;height:100%;min-height:0;
+  background:#fffaf0;border:.26cqw solid #fffaf0;
+  border-radius:.38cqw;overflow:hidden;
+  box-shadow:0 .38cqw 1cqw rgba(55,35,12,.16),0 0 0 .08cqw rgba(198,149,70,.35);
+  display:flex;align-items:center;justify-content:center;
+}
+.q-quad-item img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.q-quad-item.contain img{object-fit:contain;object-position:center;padding:.2cqw;background:#fffaf0}
+.q-num-badge{
+  position:absolute;top:.45cqw;left:.45cqw;
+  width:1.95cqw;height:1.95cqw;border-radius:.32cqw;
+  color:#fff;font:800 1.05cqw/1 var(--font-body);
+  display:grid;place-items:center;
+  box-shadow:0 .2cqw .5cqw rgba(0,0,0,.35);
+}
+.b1{background:var(--crimson)}.b2{background:var(--indigo)}.b3{background:var(--ochre)}.b4{background:var(--green)}
+
+.q-controls{
+  display:flex;flex-direction:column;gap:.55cqw;align-items:stretch;
+}
+.q-btn{
+  border:0;cursor:pointer;
+  padding:.62cqw .9cqw;border-radius:.38cqw;
+  font:700 .88cqw/1.1 var(--font-body);
+  color:#fff8e8;background:var(--green);
+  border:.08cqw solid rgba(229,189,111,.45);
+  box-shadow:0 .22cqw .55cqw rgba(20,40,32,.2);
+  transition:filter .15s ease,transform .12s ease;
+}
+.q-btn:hover{filter:brightness(1.12)}
+.q-btn.gold{background:var(--terracotta)}
+.q-btn.ghost{background:var(--paper-soft);color:var(--green);border-color:var(--gold)}
+
+.q-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:.75cqw;
+  flex-shrink:0;
+}
+.q-opt{
+  border:.16cqw solid transparent;
+  border-radius:.48cqw;
+  padding:.9cqw 1.25cqw;
+  display:flex;align-items:center;gap:.9cqw;
+  color:#fffaf0;
+  font:700 1.28cqw/1.2 var(--font-body);
+  cursor:pointer;text-align:left;
+  box-shadow:0 .32cqw .0cqw rgba(0,0,0,.18),0 .4cqw 1cqw rgba(40,24,10,.18);
+  transition:opacity .25s ease,transform .15s ease,border-color .25s ease;
+}
+.q-opt:hover{transform:translateY(-.08cqw)}
+.q-opt.c1{background:var(--crimson)}
+.q-opt.c2{background:var(--indigo)}
+.q-opt.c3{background:var(--ochre)}
+.q-opt.c4{background:var(--green)}
+.q-shape{
+  width:2.15cqw;height:2.15cqw;border-radius:.32cqw;
+  background:rgba(255,255,255,.18);
+  display:grid;place-items:center;font:800 1.05cqw/1 var(--font-body);flex-shrink:0;
+}
+.q-opt .check{margin-left:auto;font-size:1.35cqw;opacity:0}
+.q-slide-wrap.revealed .q-opt.wrong{opacity:.24;filter:grayscale(.4)}
+.q-slide-wrap.revealed .q-opt.right{
+  border-color:#ffe484;
+  box-shadow:0 0 0 .22cqw rgba(255,228,132,.65),0 .5cqw 1.2cqw rgba(0,0,0,.28);
+}
+.q-slide-wrap.revealed .q-opt.right .check{opacity:1}
+
+.q-explain{
+  margin-top:.65cqw;min-height:2.25cqw;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--paper-soft);border:.1cqw solid var(--gold);
+  border-radius:.38cqw;padding:.45cqw 1.2cqw;
+  font:600 .92cqw/1.28 var(--font-body);color:var(--green);
+  text-align:center;flex-shrink:0;
+  opacity:0;transition:opacity .25s ease;
+}
+.q-slide-wrap.revealed .q-explain{opacity:1}
+
+/* SLIDE 21: SHOWREEL TIMELINE */
+.reel-wrap{
+  width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:1cqw;
+}
+.reel-track{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:.95cqw;
+  height:78%;align-items:stretch;
+}
+.reel-card{
+  background:var(--paper-soft);
+  border:.14cqw solid rgba(198,149,70,.42);
+  border-radius:.45cqw;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 .38cqw 1cqw rgba(55,35,12,.14);
+  cursor:pointer;
+  opacity:.68;
+  transition:opacity .45s ease,transform .45s ease,border-color .45s ease,box-shadow .45s ease;
+}
+.reel-card.spot{
+  opacity:1;
+  transform:translateY(-.55cqw) scale(1.03);
+  border-color:var(--gold);
+  box-shadow:0 .75cqw 1.8cqw rgba(31,75,63,.25),0 0 0 .14cqw rgba(229,189,111,.75);
+  z-index:2;
+}
+.reel-card .r-img{flex:1;min-height:0;overflow:hidden;background:#efe2c8;position:relative}
+.reel-card .r-img img{width:100%;height:100%;object-fit:cover;object-position:center 16%}
+.reel-card .r-img img.contain{object-fit:contain;object-position:center;padding:.35cqw}
+.reel-era{
+  position:absolute;top:.45cqw;left:.45cqw;
+  background:rgba(31,75,63,.9);color:var(--gold-bright);
+  padding:.22cqw .55cqw;border-radius:999px;
+  font:800 .66cqw/1 var(--font-body);letter-spacing:.08em;
+}
+.reel-cap{padding:.55cqw .5cqw;text-align:center;flex-shrink:0}
+.reel-cap b{display:block;font:700 .92cqw/1.15 var(--font-display);color:var(--green)}
+.reel-cap span{display:block;font:500 .72cqw/1.2 var(--font-body);color:var(--muted);margin-top:.12cqw}
+.reel-controls{
+  display:flex;justify-content:center;align-items:center;gap:.8cqw;flex-shrink:0;
+}
+.reel-dot{
+  width:.58cqw;height:.58cqw;border-radius:50%;background:#d8c49e;cursor:pointer;border:0;
+  transition:background .25s ease,transform .25s ease;
+}
+.reel-dot.spot{background:var(--terracotta);transform:scale(1.35)}
+
+/* SLIDE 22: CLOSING & CREDITS (SU02_Presentation inspired) */
+.closing-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.closing-board{
+  position:relative;z-index:2;margin:auto;
+  width:72%;
+  background:rgba(255,250,240,.96);
+  border:.16cqw solid var(--gold);
+  border-radius:.6cqw;
+  padding:2.3cqw 2.8cqw 2cqw;
+  box-shadow:0 .9cqw 2.6cqw rgba(40,26,10,.2);
+}
+.closing-board::before{
+  content:'';position:absolute;inset:.45cqw;
+  border:.07cqw solid rgba(198,149,70,.38);border-radius:.38cqw;pointer-events:none;
+}
+.pin{
+  position:absolute;width:.75cqw;height:.75cqw;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#f6dc9b,#b28032);
+  box-shadow:0 .12cqw .25cqw rgba(0,0,0,.35);
+}
+.pin.tl{top:.9cqw;left:.9cqw}.pin.tr{top:.9cqw;right:.9cqw}.pin.bl{bottom:.9cqw;left:.9cqw}.pin.br{bottom:.9cqw;right:.9cqw}
+.closing-top{
+  display:grid;grid-template-columns:1fr 2.2fr 1fr;align-items:center;gap:1.2cqw;
+  margin-bottom:1.35cqw;
+}
+.team-mark{
+  text-align:center;
+  border:.12cqw solid var(--green);
+  border-radius:.45cqw;
+  padding:.75cqw .5cqw;
+  background:#f7efe0;
+}
+.team-mark b{display:block;font:800 1.45cqw/1 var(--font-display);color:var(--green)}
+.team-mark span{display:block;font:700 .72cqw/1.2 var(--font-body);letter-spacing:.16em;color:var(--terracotta);margin-top:.25cqw}
+.closing-mid{text-align:center}
+.closing-mid h2{font:700 3.2cqw/1.05 var(--font-display);color:var(--green)}
+.closing-mid p.th{font:600 1.45cqw/1.25 'Noto Serif Thai',serif;color:var(--terracotta);margin-top:.2cqw}
+.closing-mid p.topic{font:600 .98cqw/1.3 var(--font-body);color:var(--muted);margin-top:.4cqw}
+.su-seal{width:6.8cqw;height:6.8cqw;object-fit:contain;margin-left:auto;display:block}
+.closing-div{height:.1cqw;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 0 1.15cqw}
+.roster{
+  display:grid;grid-template-columns:1fr 1fr;gap:.45cqw 3cqw;
+  max-width:86%;margin:0 auto;
+  list-style:none;
+}
+.roster li{
+  font:600 1.05cqw/1.35 var(--font-body);color:#26453b;
+  display:flex;align-items:center;gap:.55cqw;
+}
+.roster li span{
+  color:var(--terracotta);font:700 .82cqw/1 var(--font-body);min-width:1.4cqw;
+}
+.closing-foot{
+  text-align:center;margin-top:1.15cqw;
+  font:700 .78cqw/1.2 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+
+/* Hidden Presenter Nav (SU02_Presentation style) */
+#nav-zone{
+  position:absolute;right:1.4%;bottom:1.8%;z-index:20;
+  display:flex;align-items:center;gap:.45cqw;
+  padding:.3cqw;
+  opacity:0;transition:opacity .22s ease;
+}
+#nav-zone:hover,#nav-zone:focus-within,#stage.nav-show #nav-zone{opacity:1}
+.nv{
+  border:0;cursor:pointer;
+  background:rgba(31,75,63,.94);color:#fff8e8;
+  font:700 .82cqw/1 var(--font-body);
+  padding:.5cqw .8cqw;border-radius:999px;
+  border:.08cqw solid rgba(229,189,111,.45);
+  box-shadow:0 .2cqw .6cqw rgba(0,0,0,.3);
+}
+.nv:hover{background:var(--terracotta)}
+.nv.count{background:rgba(255,250,240,.95);color:var(--green);cursor:default;pointer-events:none}
+
+/* Bilingual Speaker Notes Drawer (Press N) */
+#notes{
+  position:absolute;left:2.4%;right:2.4%;bottom:7.5%;z-index:25;
+  background:rgba(20,42,35,.95);color:#fff8e8;
+  border:.12cqw solid var(--gold);border-radius:.55cqw;
+  padding:1.15cqw 1.45cqw;
+  box-shadow:0 .8cqw 2.4cqw rgba(0,0,0,.5);
+  display:none;max-height:36%;overflow-y:auto;
+}
+#notes.open{display:block}
+#notes .nh{
+  display:flex;align-items:center;justify-content:space-between;
+  font:800 .82cqw/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold-bright);margin-bottom:.6cqw;
+}
+#notes p{font:400 .96cqw/1.48 var(--font-body);margin-bottom:.5cqw}
+#notes p.th{font-family:'Prompt',sans-serif;color:#f5dfae;margin-bottom:0}
+#notes button{background:transparent;border:.08cqw solid var(--gold);color:var(--gold-bright);padding:.2cqw .6cqw;border-radius:.25cqw;cursor:pointer;font:700 .78cqw/1 var(--font-body)}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="paper-grain"></div>
+  <div class="gold-frame"></div>
+
+  <!-- SLIDE 1: COVER & DEFINITION -->
+  <section class="slide cover-slide active" data-title="Cover">
+    <img class="cover-bg" src="{{cover_hero}}" alt="Thai women wearing Chud Thai Phra Ratchaniyom">
+    <div class="cover-center">
+      <div class="eyebrow">Cultural Showcase · Team SU02 · Thailand</div>
+      <h1 class="cover-title">Chud Thai</h1>
+      <span class="cover-pos">(n.)</span>
+      <div class="cover-rule"></div>
+      <p class="cover-def">Thailand’s traditional attire — shaped by tropical climate, silk craftsmanship, and history.</p>
+      <div class="cover-meta">My Culture, My Identity · Silpakorn University</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: TRADITIONAL EVERYDAY ATTIRE -->
+  <section class="slide" data-title="Everyday Attire">
+    <header class="s-head">
+      <div class="eyebrow">01 / Everyday Roots</div>
+      <h2 class="s-title">Traditional Everyday Attire</h2>
+    </header>
+    <div class="s-body">
+      <div class="duo-grid">
+        <div class="pframe duo-card">
+          <div class="img-box"><img src="{{commoner_man}}" alt="Early Rattanakosin Siamese commoner man"></div>
+          <div class="duo-cap"><h3>Men</h3><p>Chong Kraben · Sarong · Pha Khao Ma</p></div>
+        </div>
+        <div class="pframe duo-card">
+          <div class="img-box"><img src="{{commoner_woman}}" alt="Early Rattanakosin Siamese commoner woman"></div>
+          <div class="duo-cap"><h3>Women</h3><p>Chong Kraben / Pha Sin · Pha Thaeb · Sabai</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span>• <b>Tropical comfort</b> &amp; easy movement</span><span class="sep">·</span>
+      <span>• Simple woven wraps for daily life</span><span class="sep">·</span>
+      <span>• Adapted by occasion</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: ROYAL COURT COLORS OF THE DAY -->
+  <section class="slide" data-title="Colors of the Day">
+    <header class="s-head">
+      <div class="eyebrow">02 / Royal Court Fun Fact</div>
+      <h2 class="s-title">Royal Court’s Colors of the Day</h2>
+    </header>
+    <div class="s-body">
+      <div class="seven-wrap">
+        <div class="seven-board">
+          <div class="seven-img-box"><img class="seven-img" src="{{court_seven_days}}" alt="Seven royal court daily contrasting color pairings"></div>
+          <div class="seven-labels">
+            <div class="day-pill hi">
+              <div class="day-name">★ MON</div>
+              <div class="swatches"><span class="sw" style="background:#f3df8a" title="Chong Kraben"></span><span class="sw" style="background:#a3c7dc" title="Sabai"></span></div>
+              <div class="day-desc">Yellow · Lt. Blue</div>
+            </div>
+            <div class="day-pill">
+              <div class="day-name">TUE</div>
+              <div class="swatches"><span class="sw" style="background:#8d4d6d"></span><span class="sw" style="background:#b5cfa1"></span></div>
+              <div class="day-desc">Plum · Pale Green</div>
+            </div>
+            <div class="day-pill">
+              <div class="day-name">WED</div>
+              <div class="swatches"><span class="sw" style="background:#9a9387"></span><span class="sw" style="background:#ebac5c"></span></div>
+              <div class="day-desc">Grey · Champaka</div>
+            </div>
+            <div class="day-pill">
+              <div class="day-name">THU</div>
+              <div class="swatches"><span class="sw" style="background:#567642"></span><span class="sw" style="background:#ba3a3a"></span></div>
+              <div class="day-desc">Green · Crimson</div>
+            </div>
+            <div class="day-pill hi">
+              <div class="day-name">★ FRI</div>
+              <div class="swatches"><span class="sw" style="background:#2d4f78"></span><span class="sw" style="background:#edc94d"></span></div>
+              <div class="day-desc">Navy · Yellow</div>
+            </div>
+            <div class="day-pill">
+              <div class="day-name">SAT</div>
+              <div class="swatches"><span class="sw" style="background:#6d4785"></span><span class="sw" style="background:#b5cfa1"></span></div>
+              <div class="day-desc">Purple · Pale Green</div>
+            </div>
+            <div class="day-pill">
+              <div class="day-name">SUN</div>
+              <div class="swatches"><span class="sw" style="background:#8c2a2a"></span><span class="sw" style="background:#b5cfa1"></span></div>
+              <div class="day-desc">Crimson · Pale Green</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span>• <b>Contrasting</b> Chong Kraben &amp; Sabai pairs</span><span class="sep">·</span>
+      <span>• Never one solid color</span><span class="sep">·</span>
+      <span>• From classic novel <b>Four Reigns (สี่แผ่นดิน)</b></span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: KING RAMA V ERA -->
+  <section class="slide" data-title="Rama V: East Meets West">
+    <header class="s-head">
+      <div class="eyebrow">03 / Turning Point</div>
+      <h2 class="s-title">King Rama V Era: East Meets West</h2>
+    </header>
+    <div class="s-body">
+      <div class="rama-grid">
+        <div class="pframe rama-card">
+          <div class="img-box">
+            <img src="{{ham_sleeve}}" alt="Leg-of-Mutton sleeves historical photograph">
+            <div class="rama-badge terracotta">Leg-of-Mutton Sleeves</div>
+          </div>
+          <div class="rama-cap">
+            <b>เสื้อแขนหมูแฮม · Women</b>
+            <span>Victorian puffy shoulders + Sabai &amp; Chong Kraben</span>
+          </div>
+        </div>
+        <div class="pframe rama-card">
+          <div class="img-box">
+            <img src="{{raj_pattern}}" alt="Raj Pattern historical photograph">
+            <div class="rama-badge">Raj Pattern</div>
+          </div>
+          <div class="rama-cap">
+            <b>ชุดราชปะแตน · Men</b>
+            <span>"Royal Pattern" standing-collar jacket + Chong Kraben</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span>• Late 19th-century <b>Western–Thai fusion</b></span><span class="sep">·</span>
+      <span>• Formal social events &amp; ceremonies</span><span class="sep">·</span>
+      <span>• Still worn at weddings today</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: PRE-RAMA IX TRANSITION -->
+  <section class="slide" data-title="Transition to International Fashion">
+    <header class="s-head">
+      <div class="eyebrow">04 / Modernization (Pre–Rama IX)</div>
+      <h2 class="s-title">Transition to International Fashion</h2>
+    </header>
+    <div class="s-body">
+      <div class="trio-hist">
+        <div class="pframe hist-card">
+          <div class="img-box"><img src="{{royal_2_vallabha}}" alt="Princess Vallabha Devi wearing headband"></div>
+          <div class="hist-cap"><b>Princess Vallabha Devi</b><span>Rama VI headband trend</span></div>
+        </div>
+        <div class="pframe hist-card">
+          <div class="img-box"><img src="{{rama6_7_transition}}" alt="1920s-1930s Siamese society in Western attire"></div>
+          <div class="hist-cap"><b>1920s–1930s Siamese Society</b><span>Western suits, hats &amp; dresses</span></div>
+        </div>
+        <div class="pframe hist-card">
+          <div class="img-box"><img src="{{old_fashion}}" alt="1920s Siamese evening gown fashion"></div>
+          <div class="hist-cap"><b>Evening Gown Era</b><span>Bobbed hair &amp; international style</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span>• Post–Rama V global shift</span><span class="sep">·</span>
+      <span>• <b>Suits, hats, skirts &amp; evening gowns</b></span><span class="sep">·</span>
+      <span>• Rama VI–VII decorative headband fashion</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: BIRTH OF CHUD THAI PHRA RATCHANIYOM -->
+  <section class="slide" data-title="Birth of 8 Royal Styles (1960)">
+    <header class="s-head">
+      <div class="eyebrow">05 / Royal Initiative</div>
+      <h2 class="s-title">The Birth of Chud Thai Phra Ratchaniyom (1960)</h2>
+    </header>
+    <div class="s-body">
+      <div class="birth-grid">
+        <div class="pframe birth-photo">
+          <img src="{{king_queen}}" alt="HM King Rama IX and HM Queen Sirikit during 1960 state visit">
+        </div>
+        <div class="birth-plaque">
+          <div class="year-hero">1960</div>
+          <h3 class="plaque-h">Thailand’s Official National Costume for the World Stage</h3>
+          <div class="stat-list">
+            <div class="stat-item"><span class="stat-dot"></span>King Rama IX &amp; Queen Sirikit’s state visits abroad</div>
+            <div class="stat-item"><span class="stat-dot"></span>Initiated by HM Queen Sirikit The Queen Mother</div>
+            <div class="stat-item"><span class="stat-dot"></span>Created <b>8 distinct official styles</b> for women</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span>• <b>1960</b> state visits abroad</span><span class="sep">·</span>
+      <span>• Designed for international diplomacy</span><span class="sep">·</span>
+      <span>• Preserving Thai identity globally</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: ALL 8 OFFICIAL STYLES -->
+  <section class="slide" data-title="The 8 Official Styles">
+    <header class="s-head">
+      <div class="eyebrow">06 / National Costume</div>
+      <h2 class="s-title">The 8 Official Styles of Chud Thai Phra Ratchaniyom</h2>
+    </header>
+    <div class="s-body">
+      <div class="eight-grid">
+        <div class="st-card"><div class="grp-bar grp-1"></div><img src="{{norm_rueanton}}" alt="Ruean Ton"><div class="st-label"><b>Ruean Ton</b><span>เรือนต้น</span></div></div>
+        <div class="st-card"><div class="grp-bar grp-1"></div><img src="{{norm_chitralada}}" alt="Chitralada"><div class="st-label"><b>Chitralada</b><span>จิตรลดา</span></div></div>
+        <div class="st-card"><div class="grp-bar grp-1"></div><img src="{{norm_amarin}}" alt="Amarin"><div class="st-label"><b>Amarin</b><span>อมรินทร์</span></div></div>
+        <div class="st-card"><div class="grp-bar grp-1"></div><img src="{{norm_boromphiman}}" alt="Boromphiman"><div class="st-label"><b>Boromphiman</b><span>บรมพิมาน</span></div></div>
+        <div class="st-card"><div class="grp-bar grp-2"></div><img src="{{norm_dusit}}" alt="Dusit"><div class="st-label"><b>Dusit</b><span>ดุสิต</span></div></div>
+        <div class="st-card"><div class="grp-bar grp-3"></div><img src="{{norm_chakri}}" alt="Chakri"><div class="st-label"><b>Chakri</b><span>จักรี</span></div></div>
+        <div class="st-card"><div class="grp-bar grp-3"></div><img src="{{norm_siwalai}}" alt="Siwalai"><div class="st-label"><b>Siwalai</b><span>ศิวาลัย</span></div></div>
+        <div class="st-card"><div class="grp-bar grp-3"></div><img src="{{norm_chakkraphat}}" alt="Chakkraphat"><div class="st-label"><b>Chakkraphat</b><span>จักรพรรดิ</span></div></div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span>• Named after royal residences &amp; throne halls</span><span class="sep">·</span>
+      <span>• <b style="color:#8cd3bd">■ Sleeved, No Sabai (4)</b></span><span class="sep">·</span>
+      <span>• <b style="color:#9fc4e6">■ Sleeveless (1)</b></span><span class="sep">·</span>
+      <span>• <b style="color:#f0a399">■ With Sabai (3)</b></span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: TYPE 1 (4 STYLES) -->
+  <section class="slide" data-title="Type 1: Sleeved & No Sabai">
+    <header class="s-head">
+      <div class="eyebrow">Group 01 / Sleeved · No Sabai</div>
+      <h2 class="s-title">Type 1: Sleeved &amp; No Sabai</h2>
+    </header>
+    <div class="s-body">
+      <div class="four-grid">
+        <div class="big-costume"><img src="{{norm_rueanton}}" alt="Chud Thai Ruean Ton"><div class="bc-cap"><b>Ruean Ton</b><span>ชุดไทยเรือนต้น</span></div></div>
+        <div class="big-costume"><img src="{{norm_chitralada}}" alt="Chud Thai Chitralada"><div class="bc-cap"><b>Chitralada</b><span>ชุดไทยจิตรลดา</span></div></div>
+        <div class="big-costume"><img src="{{norm_amarin}}" alt="Chud Thai Amarin"><div class="bc-cap"><b>Amarin</b><span>ชุดไทยอมรินทร์</span></div></div>
+        <div class="big-costume"><img src="{{norm_boromphiman}}" alt="Chud Thai Boromphiman"><div class="bc-cap"><b>Boromphiman</b><span>ชุดไทยบรมพิมาน</span></div></div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span><b>Polite, Simple &amp; Formal</b></span><span class="sep">·</span>
+      <span>Best for: Daytime events</span><span class="sep">·</span>
+      <span>Temple visits &amp; merit-making</span><span class="sep">·</span>
+      <span>State ceremonies &amp; VIP guests</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: TYPE 2 (DUSIT) -->
+  <section class="slide" data-title="Type 2: Sleeveless & No Sabai">
+    <header class="s-head">
+      <div class="eyebrow">Group 02 / Sleeveless · No Sabai</div>
+      <h2 class="s-title">Type 2: Sleeveless &amp; No Sabai</h2>
+    </header>
+    <div class="s-body">
+      <div class="dusit-wrap">
+        <div class="dusit-hero">
+          <img src="{{norm_dusit}}" alt="Chud Thai Dusit">
+          <div class="bc-cap"><b>Chud Thai Dusit</b><span>ชุดไทยดุสิต</span></div>
+        </div>
+        <div class="dusit-notes">
+          <div class="info-callout">
+            <small>Unique Silhouette</small>
+            <h3>The Only Sleeveless Style</h3>
+            <p>Wide scoop neck &amp; beaded bodice with front-pleated Thai silk Pha Sin.</p>
+          </div>
+          <div class="info-callout gold-accent">
+            <small>Design Inspiration</small>
+            <h3>Western Evening Gown + Thai Silk</h3>
+            <p>Adapted from international evening gowns to reflect graceful Thai identity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span><b>Western Elegance Meets Thai Identity</b></span><span class="sep">·</span>
+      <span>Best for: Evening parties</span><span class="sep">·</span>
+      <span>Formal banquets</span><span class="sep">·</span>
+      <span>Gala dinners</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: TYPE 3 (WITH SABAI) -->
+  <section class="slide" data-title="Type 3: With Sabai">
+    <header class="s-head">
+      <div class="eyebrow">Group 03 / With Sabai</div>
+      <h2 class="s-title">Type 3: With Sabai</h2>
+    </header>
+    <div class="s-body">
+      <div class="three-grid">
+        <div class="big-costume"><img src="{{norm_chakri}}" alt="Chud Thai Chakri"><div class="bc-cap"><b>Chakri</b><span>ชุดไทยจักรี</span></div></div>
+        <div class="big-costume"><img src="{{norm_siwalai}}" alt="Chud Thai Siwalai"><div class="bc-cap"><b>Siwalai</b><span>ชุดไทยศิวาลัย</span></div></div>
+        <div class="big-costume"><img src="{{norm_chakkraphat}}" alt="Chud Thai Chakkraphat"><div class="bc-cap"><b>Chakkraphat</b><span>ชุดไทยจักรพรรดิ</span></div></div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span><b>Grand, Luxurious &amp; Regal</b></span><span class="sep">·</span>
+      <span>Best for: Thai weddings</span><span class="sep">·</span>
+      <span>Auspicious celebrations</span><span class="sep">·</span>
+      <span>Major royal ceremonies</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: TODAY & CULTURAL TOURISM -->
+  <section class="slide" data-title="Chud Thai Today & Tourism">
+    <header class="s-head">
+      <div class="eyebrow">07 / Living Culture</div>
+      <h2 class="s-title">Chud Thai Today &amp; Cultural Tourism</h2>
+    </header>
+    <div class="s-body">
+      <div class="drama-pill">✦ Revived by “Love Destiny” (บุพเพสันนิวาส)</div>
+      <div class="tour-grid">
+        <div class="pframe tour-card">
+          <div class="img-box"><img src="{{tourism_ayutthaya}}" alt="Visitors wearing Chud Thai at Ayutthaya"><span class="tour-tag">Ayutthaya · อยุธยา</span></div>
+        </div>
+        <div class="pframe tour-card">
+          <div class="img-box"><img src="{{tourism_watarun}}" alt="Visitor wearing Chud Thai at Wat Arun"><span class="tour-tag">Wat Arun · วัดอรุณฯ</span></div>
+        </div>
+        <div class="pframe tour-card">
+          <div class="img-box"><img src="{{tourism_watpho}}" alt="Travelers wearing Chud Thai at Wat Pho"><span class="tour-tag">Wat Pho · วัดโพธิ์</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span>• Worn for <b>special occasions</b> today</span><span class="sep">·</span>
+      <span>• Popular cultural-tourism rental trend</span><span class="sep">·</span>
+      <span>• Iconic photoshoots at historic temples</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: UNESCO -->
+  <section class="slide" data-title="UNESCO Recognition">
+    <header class="s-head">
+      <div class="eyebrow">08 / Global Recognition</div>
+      <h2 class="s-title">UNESCO Intangible Cultural Heritage</h2>
+    </header>
+    <div class="s-body">
+      <div class="unesco-grid">
+        <div class="pframe unesco-photo">
+          <img src="{{unesco_session}}" alt="Thai delegation celebrating Chud Thai inscription at international UNESCO session">
+        </div>
+        <div class="unesco-plaque">
+          <div class="unesco-badge">Official Inscription</div>
+          <div class="unesco-date">2 Dec 2026</div>
+          <p class="unesco-quote">“Chud Thai: Knowledge, Craftsmanship<br>and Practices of the Thai National Costume”</p>
+          <div class="unesco-sub">Representative List of the Intangible Cultural Heritage of Humanity</div>
+        </div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span>• Historical value</span><span class="sep">·</span>
+      <span>• Silk-weaving wisdom</span><span class="sep">·</span>
+      <span>• Tailoring craftsmanship</span><span class="sep">·</span>
+      <span>• <b>Immense pride</b> for all Thai people</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: THAI COMPLIMENTS -->
+  <section class="slide" data-title="Thai Compliments">
+    <header class="s-head">
+      <div class="eyebrow">09 / Thai Expressions</div>
+      <h2 class="s-title">Thai Compliments for Chud Thai</h2>
+    </header>
+    <div class="s-body">
+      <div class="comp-wrap">
+        <div class="comp-group men">
+          <div class="comp-banner">
+            <img class="comp-avatar" src="{{compliment_man}}" alt="Thai man in Chud Thai">
+            <div class="comp-btext">
+              <div class="comp-gh">For Men</div>
+              <div class="comp-bsub">When a gentleman looks sharp in Chud Thai</div>
+            </div>
+          </div>
+          <div class="comp-card">
+            <div class="comp-left">
+              <div class="comp-thai">หล่อมาก</div>
+              <div class="comp-break"><b>หล่อ</b> handsome + <b>มาก</b> very</div>
+            </div>
+            <div class="comp-dots"></div>
+            <div class="comp-rom"><b>Lor mak</b><i>/ lor-maak /</i><em>Very handsome</em></div>
+          </div>
+          <div class="comp-card">
+            <div class="comp-left">
+              <div class="comp-thai">เท่มาก</div>
+              <div class="comp-break"><b>เท่</b> cool + <b>มาก</b> very</div>
+            </div>
+            <div class="comp-dots"></div>
+            <div class="comp-rom"><b>Teh mak</b><i>/ teh-maak /</i><em>Very cool / stylish</em></div>
+          </div>
+        </div>
+        <div class="comp-group women">
+          <div class="comp-banner">
+            <img class="comp-avatar" src="{{compliment_woman}}" alt="Thai woman in Chud Thai">
+            <div class="comp-btext">
+              <div class="comp-gh women">For Women &amp; Anyone</div>
+              <div class="comp-bsub">When someone looks radiant or adorable</div>
+            </div>
+          </div>
+          <div class="comp-card">
+            <div class="comp-left">
+              <div class="comp-thai">สวยมาก</div>
+              <div class="comp-break"><b>สวย</b> beautiful + <b>มาก</b> very</div>
+            </div>
+            <div class="comp-dots"></div>
+            <div class="comp-rom"><b>Suay mak</b><i>/ soo-ay-maak /</i><em>Very beautiful</em></div>
+          </div>
+          <div class="comp-card">
+            <div class="comp-left">
+              <div class="comp-thai">น่ารักมาก</div>
+              <div class="comp-break"><b>น่ารัก</b> cute + <b>มาก</b> very</div>
+            </div>
+            <div class="comp-dots"></div>
+            <div class="comp-rom"><b>Narak mak</b><i>/ naa-rak-maak /</i><em>Very cute · Anyone!</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bullet-bar light">
+      <span>• Try these compliments when you see someone in <b>Chud Thai</b></span><span class="sep">·</span>
+      <span>• <b>Narak mak</b> works for everyone!</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: QUIZ OPENER -->
+  <section class="slide" data-title="Thai Attire Quiz!">
+    <div class="s-body">
+      <div class="quiz-hero-board">
+        <div class="eyebrow">Interactive Game · ไทย-อะ-ทาย</div>
+        <h2 class="quiz-big">Thai Attire Quiz!</h2>
+        <p class="s-sub" style="font-size:1.4cqw;color:var(--terracotta);font-weight:600">The quiz where you need to guess about Thai attire!</p>
+        <div class="quiz-tag-shapes">
+          <span class="q-chip b1">▲</span>
+          <span class="q-chip b2">◆</span>
+          <span class="q-chip b3">●</span>
+          <span class="q-chip b4">■</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15: HOW TO PLAY -->
+  <section class="slide" data-title="How to Play">
+    <header class="s-head">
+      <div class="eyebrow">Quiz Rules</div>
+      <h2 class="s-title">How to Play</h2>
+    </header>
+    <div class="s-body">
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-num">01</div>
+          <h3>5 Questions</h3>
+          <p>All based on the Chud Thai story we just presented.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">02</div>
+          <h3>Type 1, 2, 3, or 4</h3>
+          <p>4 choices per question — type the number in the chat box!</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">03</div>
+          <h3>10 Seconds</h3>
+          <p>Beat the countdown before we reveal the answer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ SLIDES 16-20 GENERATED DYNAMICALLY BY SCRIPT -->
+  <section class="slide quiz-slide" id="qslide-0" data-title="Quiz 1"></section>
+  <section class="slide quiz-slide" id="qslide-1" data-title="Quiz 2"></section>
+  <section class="slide quiz-slide" id="qslide-2" data-title="Quiz 3"></section>
+  <section class="slide quiz-slide" id="qslide-3" data-title="Quiz 4"></section>
+  <section class="slide quiz-slide" id="qslide-4" data-title="Quiz 5"></section>
+
+  <!-- SLIDE 21: SHOWREEL TIMELINE -->
+  <section class="slide" data-title="Showreel: From Then to Now">
+    <header class="s-head">
+      <div class="eyebrow">10 / Living Heritage Showreel</div>
+      <h2 class="s-title">From Then to Now: Passed Down Through Generations</h2>
+    </header>
+    <div class="s-body">
+      <div class="reel-wrap">
+        <div class="reel-track" id="reel-track">
+          <div class="reel-card spot" data-i="0">
+            <div class="r-img"><img src="{{commoner_woman}}" alt="Everyday roots"><span class="reel-era">01</span></div>
+            <div class="reel-cap"><b>Everyday Roots</b><span>Chong Kraben &amp; Pha Thaeb</span></div>
+          </div>
+          <div class="reel-card" data-i="1">
+            <div class="r-img" style="background:#faf6ec"><img src="{{reel_court_vertical}}" alt="Royal court daily colors"><span class="reel-era">02</span></div>
+            <div class="reel-cap"><b>Court Colors</b><span>Four Reigns Tradition</span></div>
+          </div>
+          <div class="reel-card" data-i="2">
+            <div class="r-img"><img src="{{ham_sleeve}}" alt="Rama V East meets West"><span class="reel-era">03</span></div>
+            <div class="reel-cap"><b>Rama V Fusion</b><span>Raj Pattern &amp; Sleeves</span></div>
+          </div>
+          <div class="reel-card" data-i="3">
+            <div class="r-img"><img src="{{rama6_7_transition}}" alt="Rama VI-VII transition"><span class="reel-era">04</span></div>
+            <div class="reel-cap"><b>Modern Shift</b><span>1920s–1930s Style</span></div>
+          </div>
+          <div class="reel-card" data-i="4">
+            <div class="r-img"><img src="{{reel_queen_1960}}" alt="HM Queen Sirikit 1960 Chud Thai" style="object-position:center 10%"><span class="reel-era">05</span></div>
+            <div class="reel-cap"><b>1960 Royal Styles</b><span>8 Official Designs</span></div>
+          </div>
+          <div class="reel-card" data-i="5">
+            <div class="r-img"><img src="{{unesco_session}}" alt="UNESCO Dec 2, 2026 real celebration" style="object-position:56% center"><span class="reel-era">06</span></div>
+            <div class="reel-cap"><b>Today &amp; UNESCO</b><span>Dec 2, 2026 Heritage</span></div>
+          </div>
+        </div>
+        <div class="reel-controls">
+          <button class="q-btn ghost" id="reel-toggle" style="padding:.35cqw .85cqw;font-size:.76cqw">Pause Reel</button>
+          <div id="reel-dots" style="display:flex;gap:.5cqw;align-items:center"></div>
+        </div>
+      </div>
+    </div>
+    <div class="bullet-bar">
+      <span>Value &amp; craftsmanship <b>passed down through generations</b></span><span class="sep">·</span>
+      <span>Say: <b>“Suay mak!”</b> · <b>“Lor mak!”</b> · <b>“Narak mak!”</b></span>
+    </div>
+  </section>
+
+  <!-- SLIDE 22: CLOSING & CREDITS (SU02_Presentation inspired) -->
+  <section class="slide closing-slide" data-title="Thank You & Team">
+    <img class="closing-bg" src="{{thai_frame_bg}}" alt="Thai botanical leaves and golden temple gable frame">
+    <div class="closing-board">
+      <span class="pin tl"></span><span class="pin tr"></span><span class="pin bl"></span><span class="pin br"></span>
+      <div class="closing-top">
+        <div class="team-mark">
+          <b>SU02</b>
+          <span>THAILAND TEAM</span>
+        </div>
+        <div class="closing-mid">
+          <h2>Thank You!</h2>
+          <p class="th">ขอบคุณครับ / ขอบคุณค่ะ</p>
+          <p class="topic">Chud Thai: My Culture, My Identity</p>
+        </div>
+        <img class="su-seal" src="{{silpakorn_logo}}" alt="Silpakorn University Seal">
+      </div>
+      <div class="closing-div"></div>
+      <ul class="roster">
+        <li><span>01</span>Kunjwara Wongmanopkul</li>
+        <li><span>05</span>Chanatnon Bowornpokin</li>
+        <li><span>02</span>Chaiyaphat Pumkajon</li>
+        <li><span>06</span>Areeya Chotinok</li>
+        <li><span>03</span>Napat Pipatsuppanimit</li>
+        <li><span>07</span>Ratchanon Siripiboon</li>
+        <li><span>04</span>Pattarathida Chalermpol</li>
+      </ul>
+      <div class="closing-foot">Silpakorn University · International Virtual Student Mobility Programme 2026</div>
+    </div>
+  </section>
+
+  <!-- SPEAKER NOTES DRAWER (Press N) -->
+  <aside id="notes">
+    <div class="nh">
+      <span id="notes-title">Speaker Notes</span>
+      <button id="notes-close">Close (N)</button>
+    </div>
+    <p id="notes-en"></p>
+    <p class="th" id="notes-th"></p>
+  </aside>
+
+  <!-- SUBTLE HOVER NAV -->
+  <nav id="nav-zone" aria-label="Slide controls">
+    <button class="nv" id="btn-notes" title="Toggle speaker notes (N)">Notes</button>
+    <button class="nv" id="btn-prev" title="Previous slide">←</button>
+    <span class="nv count" id="slide-count">1 / 22</span>
+    <button class="nv" id="btn-next" title="Next slide">→</button>
+    <button class="nv" id="btn-fs" title="Fullscreen (F)">⛶</button>
+  </nav>
+</main>
+
+<script>
+const IMG = {
+  ham_sleeve: "{{ham_sleeve}}",
+  q2_1_saovabha: "{{q2_1_saovabha}}",
+  q2_2_vallabha: "{{q2_2_vallabha}}",
+  q2_3_sirikit: "{{q2_3_sirikit}}",
+  q2_4_sirindhorn: "{{q2_4_sirindhorn}}",
+  norm_rueanton: "{{norm_rueanton}}",
+  norm_chakri: "{{norm_chakri}}",
+  norm_dusit: "{{norm_dusit}}",
+  norm_chitralada: "{{norm_chitralada}}",
+  unesco_session: "{{unesco_session}}",
+  tourism_watarun: "{{tourism_watarun}}"
+};
+
+const QUIZZES = [
+  {
+    n: 1,
+    q: "These puffy Leg-of-Mutton sleeves became popular in King Rama V’s era. Which fashion style inspired them?",
+    opts: ["Japanese Kimono", "European Victorian Fashion", "Chinese Hanfu", "Indian Sari"],
+    ans: 1,
+    type: "single",
+    img: IMG.ham_sleeve,
+    explain: "Siam embraced Western culture during King Rama V’s era, blending European Victorian puffy sleeves with the traditional Thai Sabai and Chong Kraben."
+  },
+  {
+    n: 2,
+    q: "Who initiated the creation of the 8 official Chud Thai Phra Ratchaniyom styles in 1960?",
+    opts: ["Queen Saovabha Phongsri, The Queen Mother", "Princess Vallabha Devi", "Queen Sirikit, The Queen Mother", "Princess Maha Chakri Sirindhorn"],
+    ans: 2,
+    type: "quad",
+    imgs: [
+      {src: IMG.q2_1_saovabha, cls: "b1", cover: true},
+      {src: IMG.q2_2_vallabha, cls: "b2", cover: true},
+      {src: IMG.q2_3_sirikit, cls: "b3", cover: true},
+      {src: IMG.q2_4_sirindhorn, cls: "b4", cover: true}
+    ],
+    explain: "3. Queen Sirikit (8 Royal Styles) · 1. Queen Saovabha (Rama V Leg-of-Mutton) · 2. Princess Vallabha Devi (Rama VI Headband) · 4. Princess Sirindhorn (Preserving Thai Textiles)."
+  },
+  {
+    n: 3,
+    q: "For a traditional Thai wedding, which Chud Thai is the most popular choice for the bride?",
+    opts: ["Chud Thai Ruean Ton", "Chud Thai Chakri", "Chud Thai Dusit", "Chud Thai Chitralada"],
+    ans: 1,
+    type: "quad",
+    imgs: [
+      {src: IMG.norm_rueanton, cls: "b1", cover: false},
+      {src: IMG.norm_chakri, cls: "b2", cover: false},
+      {src: IMG.norm_dusit, cls: "b3", cover: false},
+      {src: IMG.norm_chitralada, cls: "b4", cover: false}
+    ],
+    explain: "With its elegant Sabai, Chud Thai Chakri gives a grand and regal look—making it the most beloved choice for Thai brides at traditional weddings!"
+  },
+  {
+    n: 4,
+    q: "When was Chud Thai officially inscribed on the UNESCO Intangible Cultural Heritage list?",
+    opts: ["December 2016", "December 2020", "December 2024", "December 2026"],
+    ans: 3,
+    type: "single",
+    img: IMG.unesco_session,
+    explain: "Inscribed December 2, 2026 — a collective effort by the Royal Family (Princess Sirindhorn & Princess Sirivannavari), the government, and Thai people nationwide!"
+  },
+  {
+    n: 5,
+    q: "You see a friend wearing Chud Thai at Wat Arun and want to say “So cute!” Which phrase do you use?",
+    opts: ["Sawasdee", "Suay mak", "Lor mak", "Narak mak"],
+    ans: 3,
+    type: "single",
+    img: IMG.tourism_watarun,
+    explain: "Narak mak = Very cute!  (Sawasdee = Hello · Suay mak = Very beautiful · Lor mak = Very handsome)"
+  }
+];
+
+const NOTES = [
+  {en:"Sawasdee ka/krab, everyone! Today, our Thailand team would like to introduce you to 'Chud Thai'—an important part of Thai culture. Chud Thai is more than just traditional Thai clothing; it reflects our tropical way of life, silk-weaving craftsmanship, and Thailand’s history from the past to the present.", th:"สวัสดีค่ะ/ครับทุกคน! วันนี้พวกเราทีมประเทศไทยอยากจะพาทุกคนมารู้จักกับ 'ชุดไทย' ซึ่งเป็นวัฒนธรรมอย่างหนึ่งของไทย ที่ไม่ใช่แค่เสื้อผ้าหรือเครื่องแต่งกายดั้งเดิมของชาวไทยเท่านั้น แต่เป็นสิ่งที่สะท้อนถึงวิถีชีวิตในเมืองร้อน งานฝีมือการทอผ้าไหม และประวัติศาสตร์ของไทยตั้งแต่อดีตจนถึงปัจจุบันค่ะ/ครับ"},
+  {en:"In the past, everyday Thai people dressed simply for comfort and practicality. Men usually wore a Chong Kraben or sarong with a Pha Khao Ma around the waist or shoulder, while women wore a Chong Kraben or Pha Sin, a wrap skirt, paired with a Pha Thaeb, a chest wrap, and a Sabai depending on the occasion.", th:"ในอดีต การแต่งกายของชาวบ้านสามัญชนคนไทยยังเน้นความเรียบง่ายและคล่องตัว ผู้ชายมัก นุ่งโจงกระเบน หรือ โสร่ง และมี ผ้าขาวม้า คาดเอวหรือพาดบ่า ส่วนผู้หญิงนิยม นุ่งโจงกระเบน หรือ นุ่งผ้าซิ่น คู่กับการ คาดผ้าแถบ และ ห่มสไบ ตามแต่ละโอกาสค่ะ/ครับ"},
+  {en:"Court women wore the same Chong Kraben, Pha Thaeb, and Sabai, but followed a unique daily color tradition. Instead of wearing one solid color, they paired contrasting shades for each day—for example, light yellow with light blue on Monday, or deep blue with yellow on Friday—for both beauty and good fortune.", th:"สำหรับหญิงชาววังก็แต่งกายด้วยโจงกระเบน ผ้าแถบคาดอก และสไบในลักษณะเดียวกันค่ะ/ครับ แต่มีธรรมเนียมพิเศษเรื่องการจับคู่สีประจำวันอย่างพิถีพิถัน โดยจะเลือกสีผ้านุ่งกับสีสไบให้ตัดกันในแต่ละวัน เช่น วันจันทร์นุ่งเหลืองอ่อน ห่มน้ำเงินอ่อน หรือวันศุกร์นุ่งน้ำเงินแก่ ห่มเหลือง เพื่อความสวยงามและเป็นสิริมงคลค่ะ/ครับ"},
+  {en:"During King Rama V’s era, strong Western influence led to a unique fusion of Western and Thai fashion, creating two iconic styles still worn for special occasions today. First is Leg-of-Mutton Sleeves—inspired by European Victorian fashion with puffy shoulders that taper down to the wrist, paired with a Sabai and Chong Kraben. Second is Raj Pattern, meaning 'Royal Pattern'—a Western-style standing-collar jacket paired with a Chong Kraben, worn by men as formal attire for ceremonies and weddings even today.", th:"เมื่อวัฒนธรรมตะวันตกเข้ามาในสยามอย่างมากในสมัยรัชกาลที่ 5 ทำให้เกิด 2 รูปแบบเสื้อผ้าที่ยังนิยมจนถึงปัจจุบัน ได้แก่ เสื้อแขนหมูแฮม (แรงบันดาลใจจากแฟชั่นยุควิกตอเรียนของยุโรป) และ ชุดราชปะแตน (มาจาก 'Raj Pattern' หรือแบบของหลวง ปรับจากเสื้อคอตั้งตะวันตกคู่โจงกระเบน)"},
+  {en:"From King Rama V’s era onward, Western influence continued to grow, making fashion in Thailand much more international. Thai people began wearing Western-style suits, hats, dresses, and evening gowns in daily life and social events.", th:"หลังจากสมัยรัชกาลที่ 5 เป็นต้นมา วัฒนธรรมตะวันตกก็ยิ่งเข้ามามีบทบาทมากขึ้น ทำให้แฟชั่นในไทยเปลี่ยนไปสู่ความเป็นสากล คนไทยเริ่มสวมใส่สูท ใส่หมวก กระโปรง และชุดราตรีตามแบบตะวันตกมากขึ้น"},
+  {en:"Later, in 1960, during King Rama IX and Queen Sirikit’s frequent state visits abroad, Queen Sirikit realized that Thailand needed an official national dress for international occasions. This inspired her to initiate the creation of the 8 styles of Chud Thai Phra Ratchaniyom.", th:"จนกระทั่งในสมัยรัชกาลที่ 9 ช่วงปี 1960 พระองค์และสมเด็จพระนางเจ้าสิริกิติ์ฯ เสด็จฯ เยือนต่างประเทศบ่อยครั้ง จึงทรงมีพระราชดำริให้สร้างสรรค์ชุดไทยพระราชนิยมทั้ง 8 แบบขึ้นมาค่ะ/ครับ"},
+  {en:"Chud Thai Phra Ratchaniyom consists of 8 official styles, all named after royal residences and throne halls. We can group them into 3 main types: 1. sleeved without a Sabai, 2. sleeveless without a Sabai, and 3. with a Sabai—each designed for different occasions.", th:"โดยชุดไทยพระราชนิยมนั้น มีด้วยกัน 8 แบบ ตั้งชื่อตามพระตำหนักและพระที่นั่ง จัดกลุ่มได้ 3 ประเภท คือ 1. แบบมีแขน ไม่มีสไบ, 2. แบบแขนกุด ไม่มีสไบ และ 3. แบบมีสไบ"},
+  {en:"For the sleeved, no-Sabai group, there are 4 styles: Ruean Ton (เรือนต้น), Chitralada (จิตรลดา), Amarin (อมรินทร์), and Boromphiman (บรมพิมาน). These outfits are polite, elegant, simple, and formal—ideal for respectful and official daytime occasions, from visiting temples and making merit to state ceremonies and welcoming important guests.", th:"สำหรับกลุ่มมีแขน ไม่มีสไบ มี 4 ชุด: เรือนต้น, จิตรลดา, อมรินทร์ และบรมพิมาน เหมาะกับงานสุภาพและงานทางการช่วงกลางวัน ตั้งแต่ไปวัด ทำบุญ ไปจนถึงงานพิธีการและรับรองแขกสำคัญ"},
+  {en:"Next is the sleeveless, no-Sabai group, which is Chud Thai Dusit. Inspired by Western evening gowns and adapted to reflect Thai identity, this style is perfect for evening parties, banquets, and formal gala dinners.", th:"ต่อมาเป็นกลุ่มไม่มีแขน ไม่มีสไบ ได้แก่ ชุดไทยดุสิต แรงบันดาลใจจากชุดราตรีสากลตะวันตก เหมาะกับงานเลี้ยงช่วงค่ำ งานราตรีสโมสร หรือกาล่าดินเนอร์"},
+  {en:"Finally, the Sabai group includes Chakri, Siwalai, and Chakkraphat. The Sabai gives these outfits a grand, luxurious, and elegant look, making them popular for auspicious occasions and major ceremonies such as weddings, celebrations, and important royal ceremonies.", th:"สุดท้าย กลุ่มที่มีสไบ ได้แก่ ชุดไทยจักรี ศิวาลัย และจักรพรรดิ ให้ลุคหรูหราสง่างาม นิยมใส่ในงานมงคล งานแต่งงาน งานเฉลิมฉลอง และพระราชพิธีสำคัญ"},
+  {en:"Today, Chud Thai is no longer worn in everyday life, but is reserved for special occasions. However, its popularity surged again thanks to the hit historical drama 'Love Destiny,' which sparked cultural tourism. Now, both locals and international visitors love renting Chud Thai for photoshoots at iconic landmarks like Ayutthaya, Wat Arun, and Wat Pho.", th:"ในปัจจุบัน ชุดไทยกลับมาฮิตจากละคร 'บุพเพสันนิวาส' ทำให้นักท่องเที่ยวทั้งไทยและต่างชาติมาเช่าชุดไทยถ่ายรูปตามสถานที่สำคัญ เช่น อยุธยา วัดอรุณ และวัดโพธิ์ค่ะ/ครับ"},
+  {en:"Because of its historical value, silk-weaving wisdom, tailoring craftsmanship, and living traditions passed down to the present day, on December 2, 2026, UNESCO officially inscribed Chud Thai on the Intangible Cultural Heritage of Humanity list—bringing immense pride to all Thai people.", th:"ด้วยคุณค่าทางประวัติศาสตร์ ภูมิปัญญาการทอผ้าไหม และวัฒนธรรมการสวมใส่ ทำให้เมื่อวันที่ 2 ธันวาคม 2026 UNESCO ได้ขึ้นทะเบียน 'ชุดไทย' เป็นมรดกภูมิปัญญาทางวัฒนธรรมที่จับต้องไม่ได้ของมนุษยชาติ นำมาซึ่งความภาคภูมิใจของคนไทยทุกคนค่ะ/ครับ"},
+  {en:"So, when you visit Thailand and see people dressed up in Chud Thai, you can compliment them with these easy Thai phrases! For men: 'Lor mak' (very handsome) or 'Teh mak' (very cool). For women: 'Suay mak' (very beautiful) or 'Narak mak' (very cute—which works for anyone!).", th:"เมื่อมาไทยแล้วเจอคนใส่ชุดไทย ผู้ชายชมว่า 'หล่อมาก' หรือ 'เท่มาก' ผู้หญิงชมว่า 'สวยมาก' หรือ 'น่ารักมาก' (ซึ่งใช้ชมได้กับทุกคนเลยค่ะ/ครับ)"},
+  {en:"Next up is Thai Attire Quiz!—the quiz where you need to guess about Thai attire! Let’s check out the rules.", th:"ต่อไปนี้จะเป็นช่วง Thai Attire Quiz! เกมควิซที่คุณต้องทายเรื่องราวเกี่ยวกับชุดไทย เรามาดูวิธีเล่นกันเลย!"},
+  {en:"Here are the rules: First, there are 5 questions based on what we just presented. Second, each question has 4 choices—simply type 1, 2, 3, or 4 in the chat box to answer. Third, you only have 10 seconds for each question. Ready? Let’s start with Question 1!", th:"กติกา 3 ข้อ: 1. มี 5 ข้อจากที่พรีเซนต์ไป 2. มี 4 ตัวเลือก พิมพ์ 1, 2, 3 หรือ 4 ในแชท 3. มีเวลาข้อละ 10 วินาที พร้อมแล้วไปข้อ 1 กันเลย!"},
+  {en:"Q1: These puffy Leg-of-Mutton sleeves became popular in King Rama V’s era. Which fashion style inspired them? Answer: 2. European Victorian Fashion! Siam blended Victorian puffy sleeves with the traditional Thai Sabai and Chong Kraben.", th:"เฉลยข้อ 1: ตอบ 2. แฟชั่นยุควิกตอเรียน ยุโรป เพราะสยามนำทรงแขนพองมาผสมกับสไบและโจงกระเบนของไทย"},
+  {en:"Q2: Who initiated the creation of the 8 official Chud Thai Phra Ratchaniyom styles in 1960? Answer: 3. Queen Sirikit, The Queen Mother! (1. Queen Saovabha — Rama V Leg-of-Mutton; 2. Princess Vallabha Devi — Rama VI Headband; 4. Princess Sirindhorn — preserves and promotes Thai textiles today.)", th:"เฉลยข้อ 2: ตอบ 3. สมเด็จพระนางเจ้าสิริกิติ์ฯ (1. สมเด็จพระศรีพัชรินทราฯ ยุค ร.5 แขนหมูแฮม, 2. พระองค์เจ้าวัลลภาเทวี ยุค ร.6 คาดศีรษะ, 4. สมเด็จพระเทพฯ ผู้สืบสานอนุรักษ์ผ้าไทย)"},
+  {en:"Q3: For a traditional Thai wedding, which Chud Thai is the most popular choice for the bride? 1. Ruean Ton, 2. Chakri, 3. Dusit, or 4. Chitralada. Answer: 2. Chud Thai Chakri! With its elegant Sabai, it gives a grand and regal look—the most beloved choice for Thai brides.", th:"เฉลยข้อ 3: ตอบ 2. ชุดไทยจักรี (ตัวเลือก: เรือนต้น, จักรี, ดุสิต, จิตรลดา) เพราะมีสไบที่ดูหรูหราสง่างาม จึงเป็นชุดที่เจ้าสาวไทยนิยมใส่ในพิธีแต่งงานแบบไทยมากที่สุด"},
+  {en:"Q4: When was Chud Thai officially inscribed on the UNESCO Intangible Cultural Heritage list? Answer: 4. December 2026! Inscribed Dec 2, 2026—a collective effort by the Royal Family, government, and Thai people (with Princess Sirindhorn behind the scenes & Princess Sirivannavari leading the delegation at UNESCO).", th:"เฉลยข้อ 4: ตอบ 4. ธันวาคม 2026 (2 ธ.ค. 2026) ความร่วมมือของราชวงศ์ ภาครัฐ และประชาชน โดยมีสมเด็จพระเทพฯ อยู่เบื้องหลังการผลักดัน และเจ้าฟ้าสิริวัณณวรีฯ เสด็จนำคณะผู้แทนไป UNESCO"},
+  {en:"Q5: You see a friend wearing Chud Thai at Wat Arun and want to say 'So cute!' Answer: 4. Narak mak! (Sawasdee = Hello · Suay mak = Very beautiful · Lor mak = Very handsome.)", th:"เฉลยข้อ 5: ตอบ 4. Narak mak (น่ารักมาก) ส่วน Sawasdee = สวัสดี, Suay mak = สวยมาก, Lor mak = หล่อมาก"},
+  {en:"Looking back along this timeline—from simple everyday wear in the past, to the East-meets-West fusion of King Rama V’s era, to Chud Thai Phra Ratchaniyom and UNESCO recognition today—we can see that Chud Thai is more than just clothing. It is a living heritage of value and craftsmanship passed down from generation to generation. Next time you visit Thailand and see someone wearing Chud Thai, don’t forget to compliment them with 'Suay mak', 'Lor mak', or 'Narak mak'! Thank you so much — Khob khun ka/krab!", th:"เมื่อมองย้อนกลับไปตามไทม์ไลน์นี้ จะเห็นว่าชุดไทยไม่ใช่แค่เครื่องแต่งกาย แต่คือคุณค่าและภูมิปัญญาที่ถูกส่งต่อจากรุ่นสู่รุ่น และยังคงมีชีวิตอยู่มาจนถึงปัจจุบัน ครั้งหน้าถ้ามาเที่ยวไทยอย่าลืมทักชมว่า 'สวยมาก' 'หล่อมาก' หรือ 'น่ารักมาก' นะครับ/คะ"},
+  {en:"Thank you everyone! — Team SU02, Silpakorn University, Thailand.", th:"ขอบคุณทุกคนครับ/ค่ะ! — ทีม SU02 มหาวิทยาลัยศิลปากร ประเทศไทย"}
+];
+
+// Build Quiz slides 16-20
+const SHAPES = ["▲","◆","●","■"];
+const CIRC = 2 * Math.PI * 44;
+
+QUIZZES.forEach((qz, idx) => {
+  const el = document.getElementById(`qslide-${idx}`);
+  const mediaHtml = qz.type === "quad"
+    ? `<div class="q-quad">${qz.imgs.map((im,k)=>`<div class="q-quad-item ${im.cover?'':'contain'}"><img src="${im.src}" alt="Option ${k+1}"><span class="q-num-badge ${im.cls}">${k+1}</span></div>`).join("")}</div>`
+    : `<img class="q-single" src="${qz.img}" alt="Question ${qz.n} illustration">`;
+
+  el.innerHTML = `
+    <div class="q-slide-wrap" id="qwrap-${idx}" style="display:flex;flex-direction:column;height:100%">
+      <div class="q-topbar">
+        <span class="q-pill">Q${qz.n} / 5</span>
+        <div class="q-text">${qz.q}</div>
+      </div>
+      <div class="q-middle">
+        <div class="q-timer-wrap">
+          <div class="timer-ring">
+            <svg viewBox="0 0 100 100">
+              <circle class="bg" cx="50" cy="50" r="44"></circle>
+              <circle class="fg" id="ring-${idx}" cx="50" cy="50" r="44" stroke-dasharray="${CIRC}" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="timer-val" id="tval-${idx}">10</div>
+          </div>
+          <div class="q-timer-lbl">Seconds</div>
+        </div>
+        <div class="q-media">${mediaHtml}</div>
+        <div class="q-controls">
+          <button class="q-btn" data-act="start" data-q="${idx}">▶ Start 10s</button>
+          <button class="q-btn gold" data-act="reveal" data-q="${idx}">✦ Reveal Answer</button>
+          <button class="q-btn ghost" data-act="reset" data-q="${idx}">↺ Reset</button>
+        </div>
+      </div>
+      <div class="q-choices">
+        ${qz.opts.map((o,k)=>`
+          <button class="q-opt c${k+1} ${k===qz.ans?'right':'wrong'}" data-act="reveal" data-q="${idx}">
+            <span class="q-shape">${k+1} ${SHAPES[k]}</span>
+            <span>${o}</span>
+            <span class="check">✓</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="q-explain">${qz.explain}</div>
+    </div>`;
+});
+
+// Slide navigation
+const slides = Array.from(document.querySelectorAll('.slide'));
+let cur = 0, qTimers = {}, qLeft = [10,10,10,10,10];
+let reelIdx = 0, reelRunning = true, reelTimer = null;
+
+function stopAllTimers(){
+  Object.keys(qTimers).forEach(k=>{clearInterval(qTimers[k]);delete qTimers[k];});
+}
+
+function updateNotes(){
+  const n = NOTES[cur] || {en:"",th:""};
+  document.getElementById('notes-title').textContent = `Speaker Notes · Slide ${cur+1} / ${slides.length}`;
+  document.getElementById('notes-en').textContent = n.en;
+  document.getElementById('notes-th').textContent = n.th;
+}
+
+function showSlide(i){
+  stopAllTimers();
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s,idx)=>s.classList.toggle('active', idx===cur));
+  document.getElementById('slide-count').textContent = `${cur+1} / ${slides.length}`;
+  updateNotes();
+  // Showreel auto-spotlight when on Slide 21 (index 20)
+  if(cur === 20){ startReel(); } else { stopReel(); }
+}
+
+function startQuizTimer(idx){
+  if(qTimers[idx]){
+    clearInterval(qTimers[idx]); delete qTimers[idx]; return;
+  }
+  if(qLeft[idx] <= 0) qLeft[idx] = 10;
+  const ring = document.getElementById(`ring-${idx}`);
+  const val = document.getElementById(`tval-${idx}`);
+  const tick = () => {
+    val.textContent = qLeft[idx];
+    ring.style.strokeDashoffset = CIRC * (1 - qLeft[idx] / 10);
+  };
+  tick();
+  qTimers[idx] = setInterval(()=>{
+    qLeft[idx]--;
+    tick();
+    if(qLeft[idx] <= 0){
+      clearInterval(qTimers[idx]); delete qTimers[idx];
+      document.getElementById(`qwrap-${idx}`).classList.add('revealed');
+    }
+  }, 1000);
+}
+
+function revealQuiz(idx){
+  if(qTimers[idx]){clearInterval(qTimers[idx]);delete qTimers[idx];}
+  document.getElementById(`qwrap-${idx}`).classList.add('revealed');
+}
+
+function resetQuiz(idx){
+  if(qTimers[idx]){clearInterval(qTimers[idx]);delete qTimers[idx];}
+  qLeft[idx] = 10;
+  document.getElementById(`tval-${idx}`).textContent = '10';
+  document.getElementById(`ring-${idx}`).style.strokeDashoffset = 0;
+  document.getElementById(`qwrap-${idx}`).classList.remove('revealed');
+}
+
+document.getElementById('stage').addEventListener('click', (e)=>{
+  const btn = e.target.closest('[data-act]');
+  if(!btn) return;
+  const idx = Number(btn.dataset.q);
+  if(btn.dataset.act==='start') startQuizTimer(idx);
+  if(btn.dataset.act==='reveal') revealQuiz(idx);
+  if(btn.dataset.act==='reset') resetQuiz(idx);
+});
+
+// Showreel logic (Slide 21)
+const reelCards = Array.from(document.querySelectorAll('.reel-card'));
+const reelDotsWrap = document.getElementById('reel-dots');
+reelCards.forEach((c,i)=>{
+  const d = document.createElement('button');
+  d.className = 'reel-dot' + (i===0?' spot':'');
+  d.title = `Era ${i+1}`;
+  d.addEventListener('click',()=>{setReel(i);});
+  reelDotsWrap.appendChild(d);
+  c.addEventListener('click',()=>{setReel(i);});
+});
+const reelDots = Array.from(document.querySelectorAll('.reel-dot'));
+function setReel(i){
+  reelIdx = i % reelCards.length;
+  reelCards.forEach((c,k)=>c.classList.toggle('spot', k===reelIdx));
+  reelDots.forEach((d,k)=>d.classList.toggle('spot', k===reelIdx));
+}
+function startReel(){
+  stopReel();
+  if(!reelRunning) return;
+  reelTimer = setInterval(()=>setReel(reelIdx+1), 2600);
+}
+function stopReel(){
+  if(reelTimer){clearInterval(reelTimer);reelTimer=null;}
+}
+document.getElementById('reel-toggle').addEventListener('click', ()=>{
+  reelRunning = !reelRunning;
+  document.getElementById('reel-toggle').textContent = reelRunning ? 'Pause Reel' : 'Play Reel';
+  if(reelRunning) startReel(); else stopReel();
+});
+
+// Nav controls
+document.getElementById('btn-prev').addEventListener('click', ()=>showSlide(cur-1));
+document.getElementById('btn-next').addEventListener('click', ()=>showSlide(cur+1));
+document.getElementById('btn-notes').addEventListener('click', ()=>document.getElementById('notes').classList.toggle('open'));
+document.getElementById('notes-close').addEventListener('click', ()=>document.getElementById('notes').classList.remove('open'));
+document.getElementById('btn-fs').addEventListener('click', ()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown') showSlide(cur+1);
+  else if(e.key==='ArrowLeft'||e.key==='PageUp') showSlide(cur-1);
+  else if(e.key==='Home') showSlide(0);
+  else if(e.key==='End') showSlide(slides.length-1);
+  else if(e.key.toLowerCase()==='n') document.getElementById('notes').classList.toggle('open');
+  else if(e.key.toLowerCase()==='f'){
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+  else if(cur>=15 && cur<=19){
+    const q = cur-15;
+    if(e.key===' '){e.preventDefault();startQuizTimer(q);}
+    else if(e.key.toLowerCase()==='r') revealQuiz(q);
+  }
+});
+
+// Show nav briefly on mouse move in bottom-right area
+const stage = document.getElementById('stage');
+stage.classList.add('nav-show');
+setTimeout(()=>stage.classList.remove('nav-show'), 2500);
+updateNotes();
+</script>
+</body>
+</html>
