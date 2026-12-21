@@ -3,19 +3,391 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SU02 Presentation</title>
+  <title>SU02 Presentation Hub — IVSMP 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-soft: #fdf8ec;
+      --bg: #f8efdc;
+      --bg-deep: #efe0c1;
+      --surface: #fffaf0;
+      --green: #1f4b3f;
+      --green-dark: #15342b;
+      --terracotta: #974425;
+      --gold: #c69546;
+      --gold-soft: rgba(198, 149, 70, 0.34);
+      --ink: #1e352e;
+      --muted: #665843;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', 'Prompt', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 90% 65% at 50% 0%, #fffdf6 0%, var(--bg) 52%, var(--bg-deep) 100%);
+      overflow-x: hidden;
+      padding: clamp(28px, 4.2vh, 52px) clamp(20px, 4vw, 48px) clamp(22px, 3vh, 36px);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(26px, 3.8vh, 42px);
+    }
+
+    /* Header */
+    .hub-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 250, 240, 0.88);
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 2px 10px rgba(84, 57, 22, 0.06);
+      font-size: clamp(11px, 1.05vw, 12.5px);
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .event-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-line {
+      font-size: clamp(12.5px, 1.12vw, 14px);
+      font-weight: 500;
+      font-style: italic;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.4vw, 54px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--green);
+    }
+
+    .subtitle {
+      font-size: clamp(14px, 1.3vw, 16px);
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 840px;
+    }
+
+    .subtitle strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .divider {
+      width: 68px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin-top: 2px;
+    }
+
+    /* Cards Grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 2.8vw, 34px);
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      aspect-ratio: 16 / 12.857;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(198, 149, 70, 0.42);
+      box-shadow:
+        0 14px 36px rgba(40, 29, 14, 0.11),
+        0 3px 10px rgba(40, 29, 14, 0.06);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow:
+        0 24px 48px rgba(31, 75, 63, 0.16),
+        0 8px 18px rgba(40, 29, 14, 0.08);
+      outline: none;
+    }
+
+    .card:focus-visible {
+      box-shadow:
+        0 0 0 3px rgba(198, 149, 70, 0.45),
+        0 24px 48px rgba(31, 75, 63, 0.16);
+    }
+
+    /* 70% Preview Image Area */
+    .card-media {
+      height: 70%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      position: relative;
+    }
+
+    .card-media::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 22%;
+      background: linear-gradient(to top, rgba(25, 20, 12, 0.14), transparent);
+      pointer-events: none;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .card-media img,
+    .card:focus-visible .card-media img {
+      transform: scale(1.03);
+    }
+
+    /* 30% Text Area */
+    .card-body {
+      height: 30%;
+      padding: clamp(14px, 1.5vw, 20px) clamp(18px, 1.9vw, 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      border-top: 1px solid rgba(198, 149, 70, 0.28);
+      background: linear-gradient(180deg, #fffdf8 0%, #fbf3e2 100%);
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 0;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(17px, 1.65vw, 22px);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--green);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-desc {
+      font-size: clamp(12px, 1.02vw, 13.5px);
+      line-height: 1.4;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.01em;
+      margin-top: 2px;
+      transition: color 0.2s ease;
+    }
+
+    .card-cta span {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+
+    .card:hover .card-cta,
+    .card:focus-visible .card-cta {
+      color: var(--terracotta);
+    }
+
+    .card:hover .card-cta span,
+    .card:focus-visible .card-cta span {
+      transform: translateX(4px);
+    }
+
+    /* Footer */
+    .hub-footer {
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      padding-top: 6px;
+      border-top: 1px solid rgba(198, 149, 70, 0.25);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .cards {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .card-title {
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        justify-content: flex-start;
+      }
+      .card {
+        aspect-ratio: auto;
+        border-radius: 18px;
+      }
+      .card-media {
+        height: auto;
+        aspect-ratio: 16 / 9;
+      }
+      .card-body {
+        height: auto;
+        min-height: 120px;
+        padding: 16px 18px;
+        gap: 8px;
+      }
+      .card-desc {
+        -webkit-line-clamp: 2;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>SU02 Presentation</h1>
-  <ul>
-    <li>
-      <a href="./innovation-showcase/innovation-showcase.html">Innovation Showcase</a>
-      — SAAN R08 · Weaving heritage into tomorrow
-    </li>
-    <li>
-      <a href="./cultural-showcase/cultural-showcase.html">Cultural Showcase</a>
-      — Chud Thai · Cultural Showcase — Team SU02
-    </li>
-  </ul>
+  <div class="shell">
+    <header class="hub-header">
+      <div class="event-group">
+        <div class="eyebrow">International Virtual Student Mobility Programme 2026 &middot; 8 &ndash; 22 December 2026</div>
+        <p class="theme-line">Theme: &ldquo;Bridging Cultures, Inspiring Collaboration&rdquo;</p>
+      </div>
+      <h1>SU02 Presentation Hub</h1>
+      <p class="subtitle">
+        <strong>Team SU02 (Team 02)</strong> &middot; Silpakorn University, Thailand
+      </p>
+      <div class="divider" aria-hidden="true"></div>
+    </header>
+
+    <main class="cards" aria-label="Presentations">
+      <a class="card" href="./innovation-showcase/innovation-showcase.html">
+        <div class="card-media">
+          <img src="./assets/preview-innovation.jpg" alt="Preview of SAAN Innovation Showcase slide: สาน · saan — To weave">
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-tag">01 &middot; Innovation Showcase</span>
+            <h2 class="card-title">SAAN &mdash; Weaving Heritage into Tomorrow</h2>
+            <p class="card-desc">Connecting Thai craft communities, stories, and hands-on heritage workshops.</p>
+          </div>
+          <span class="card-cta">Open presentation <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+
+      <a class="card" href="./cultural-showcase/cultural-showcase.html">
+        <div class="card-media">
+          <img src="./assets/preview-cultural.jpg" alt="Preview of Chud Thai Cultural Showcase cover slide">
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-tag">02 &middot; Cultural Showcase</span>
+            <h2 class="card-title">Chud Thai &mdash; My Culture, My Identity</h2>
+            <p class="card-desc">Royal Thai national attire, cultural evolution, and UNESCO heritage milestone.</p>
+          </div>
+          <span class="card-cta">Open presentation <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+    </main>
+
+    <footer class="hub-footer">
+      Team SU02 &middot; Silpakorn University, Thailand &middot; IVSMP 2026 (Main Organizer: Multimedia University, Malaysia)
+    </footer>
+  </div>
 </body>
 </html>
